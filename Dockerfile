@@ -12,14 +12,14 @@ COPY . .
 ENV NODE_ENV=production
 RUN pnpm run build
 
-FROM platformatic/node-caged:26.12.1-alpine AS node-caged
+FROM platformatic/node-caged:26.13.1-alpine AS node-caged
 
-FROM alpine:3.21.9 AS node-strip
+FROM alpine:3.24.4 AS node-strip
 RUN apk add --no-cache binutils
 COPY --from=node-caged /usr/local/bin/node /usr/local/bin/node
 RUN strip --strip-all /usr/local/bin/node
 
-FROM alpine:3.21.9
+FROM alpine:3.24.4
 RUN apk add --no-cache ca-certificates libssl3 libstdc++ libgcc
 COPY --from=node-strip /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
